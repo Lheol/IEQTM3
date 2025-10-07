@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja Quadrangular Templo dos Milagres</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            /* Adicionado padding para o player fixo não cobrir o conteúdo do footer */
+            padding-bottom: 100px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(15, 52, 96, 0.4);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+            filter: brightness(1.1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+            opacity: 0.95;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .menu-principal {
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu-principal ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-principal a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu-principal a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e94560;
+            transition: width 0.3s ease;
+        }
+
+        .menu-principal a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: url('assets/church-worship-hero.jpeg?prompt=powerful%20church%20worship%20service%20people%20raising%20hands%20in%20prayer%20divine%20light%20spiritual%20atmosphere%20hope') center/cover;
+            animation: slowZoom 25s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(45, 27, 78, 0.88) 0%, rgba(90, 45, 130, 0.83) 100%);
+            z-index: 1;
+        }
+
+        @keyframes slowZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.08);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            animation: fadeInUp 1s ease-out;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            margin-top: 15px;
+        }
+
+        .hero h1 span:first-of-type {
+            color: #b794f6;
+            font-size: 58px;
+            text-shadow: 0 4px 20px rgba(183, 148, 246, 0.6);
+        }
+
+        .hero h1 span:last-of-type {
+            color: #fff;
+            font-size: 68px;
+            text-shadow: 0 4px 25px rgba(183, 148, 246, 0.8);
+            margin-top: 8px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            font-weight: 300;
+            margin-bottom: 45px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-primary {
+            padding: 20px 55px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(231, 76, 60, 0.7);
+            background: linear-gradient(135deg, #ec7063 0%, #e74c3c 100%);
+        }
+
+        /* Schedule Section */
+        .horarios {
+            padding: 100px 40px;
+            background: #0f0f0f;
+            position: relative;
+        }
+
+        .horarios h2 {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 60px;
+            color: #e94560;
+            text-transform: uppercase;
+        }
+
+        .horarios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .culto-card {
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .culto-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(45, 27, 78, 0.88) 0%, rgba(90, 45, 130, 0.82) 100%);
+            z-index: 1;
+        }
+
+        .culto-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .culto-card.quarta {
+            background-image: url('assets/CBgDE6zpBCfm8AmMzJxip.png');
+        }
+
+        .culto-card.sexta {
+            background-image: url('assets/t27xaXaNMXcRTE_3BkDb_.png');
+        }
+
+        .culto-card.domingo {
+            background-image: url('assets/jEkgHaSYzTHMwYNXU8LsS.png');
+        }
+
+        .culto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(90, 45, 130, 0.7);
+        }
+
+        .culto-card:hover::before {
+            background: linear-gradient(135deg, rgba(45, 27, 78, 0.75) 0%, rgba(90, 45, 130, 0.70) 100%);
+        }
+
+        .culto-card .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .culto-card h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #e94560;
+        }
+
+        .culto-card p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .horario {
+            font-size: 28px;
+            font-weight: 900;
+            color: #e94560;
+            display: block;
+            margin: 20px 0;
+        }
+
+        .btn-assistir {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #e94560;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-assistir:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.5);
+        }
+
+        /* About Section */
+        .sobre {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .sobre-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .sobre-content h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: #e94560;
+        }
+
+        .sobre-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .sobre-image {
+            width: 100%;
+            height: 400px;
+            background: url('assets/rm2qW9VjLBhFgvVTXyWDd.png') center/cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(90, 45, 130, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sobre-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(45, 27, 78, 0.2) 0%, rgba(90, 45, 130, 0.15) 100%);
+            z-index: 1;
+        }
+
+        /* Music Ministry Section */
+        .ministerio-musical {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ministerio-musical::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(183, 148, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .ministerio-musical-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ministerio-musical-content h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #b794f6;
+            line-height: 1.2;
+        }
+
+        .ministerio-musical-content h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .ministerio-musical-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #c0c0c0;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(90, 45, 130, 0.5);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .music-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Ministries Section */
+        .ministerios {
+            padding: 100px 40px;
+            background: #0f0f0f;
+        }
+
+        .ministerios h2 {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 60px;
+            color: #e94560;
+            text-transform: uppercase;
+        }
+
+        .slider-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 20px;
+        }
+
+        .slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .slider::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .slider::-webkit-scrollbar-thumb {
+            background: #0f3460;
+            border-radius: 10px;
+        }
+
+        .slider-item {
+            min-width: 350px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .slider-item:hover {
+            transform: scale(1.05);
+        }
+
+        .slider-item .icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .slider-item h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #e94560;
+        }
+
+        .slider-item p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Donation Section */
+        .dizimos {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dizimos .light-spot {
+            position: absolute;
+            bottom: -10%;
+            right: 15%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            animation: pulse 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .dizimos h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: #e94560;
+        }
+
+        .dizimos p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dizimos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .qr-code-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(90, 45, 130, 0.3);
+        }
+
+        .qr-code-container img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .qr-code-container p {
+            color: #2d1b4e;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .pix-info-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .pix-key {
+    background: #fff;
+    color: #2d1b4e;
+    padding: 20px 25px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 20px 0;
+    /* Linhas corrigidas para quebra de texto mais suave */
+    overflow-wrap: break-word; 
+    white-space: normal;
+    /* Fim das correções */
+    border: 3px solid #b794f6;
+    transition: all 0.3s ease;        }
+
+        .pix-key:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(183, 148, 246, 0.4);
+        }
+
+        .btn-copy {
+            padding: 15px 40px;
+            background: #b794f6;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(183, 148, 246, 0.5);
+            background: #a77fe8;
+        }
+
+        /* Location Section */
+        .localizacao {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .localizacao .light-radial {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(183, 148, 246, 0.15) 0%, transparent 70%);
+            animation: glow 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .localizacao h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .localizacao > p {
+            font-size: 18px;
+            color: #e0e0e0;
+            margin-bottom: 50px;
+        }
+
+        .location-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .map-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .map-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(183, 148, 246, 0.4);
+        }
+
+        .map-wrapper img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 27, 78, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .map-wrapper:hover .map-overlay {
+            opacity: 1;
+        }
+
+        .map-overlay-text {
+            background: rgba(183, 148, 246, 0.95);
+            padding: 20px 40px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .location-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h3 {
+            color: #b794f6;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .location-detail .icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .location-detail-text h4 {
+            color: #b794f6;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .location-detail-text p {
+            color: #e0e0e0;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .btn-directions {
+            display: inline-block;
+            padding: 18px 45px;
+            background: #b794f6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-directions:hover {
+            background: #a77fe8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(183, 148, 246, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 28px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links .instagram-link {
+            /* Gradiente com as cores do Instagram para um visual bonito */
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.6);
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-info p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #e0e0e0;
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: #888;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+        }
+
+        /* --- Estilos do Player de Rádio Integrado --- */
+        .music-player-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            z-index: 9999;
+        }
+
+        .volume-control {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            padding: 12px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(15, 52, 96, 0.6);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .volume-control.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .volume-icon {
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            line-height: 1;
+        }
+
+        .volume-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b794f6 0%, #8b5cf6 100%);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(183, 148, 246, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(183, 148, 246, 0.8);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b794f6 0%, #8b5cf6 100%);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(183, 148, 246, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        .volume-slider::-moz-range-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(183, 148, 246, 0.8);
+        }
+
+        .volume-value {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: right;
+            margin-left: 5px;
+        }
+
+        .music-player {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #b794f6 0%, #9370db 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(183, 148, 246, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .music-player:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(183, 148, 246, 0.7);
+        }
+
+        .music-player-icon {
+            color: white;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+
+        .playing .music-player-icon {
+            animation: pulse-music 1.5s ease-in-out infinite;
+        }
+        /* --- Fim dos Estilos do Player de Rádio Integrado --- */
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+            }
+        }
+
+        @keyframes pulse-music {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-principal {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: rgba(15, 52, 96, 0.98);
+                width: 100%;
+                padding: 25px 0;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .menu-principal.ativo {
+                display: flex;
+            }
+
+            .menu-principal ul {
+                flex-direction: column;
+                gap: 25px;
+                text-align: center;
+            }
+
+            .menu-principal li a {
+                font-size: 18px;
+                padding: 12px 20px;
+                display: block;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 28px;
+                padding: 8px 15px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+                min-height: 100vh;
+            }
+
+            .hero-content {
+                padding: 0 15px;
+            }
+
+            .hero h1 {
+                font-size: 16px;
+                letter-spacing: 2px;
+                margin-bottom: 20px;
+            }
+
+            .hero h1 span:first-of-type {
+                font-size: 32px;
+                margin-top: 12px;
+            }
+
+            .hero h1 span:last-of-type {
+                font-size: 40px;
+                margin-top: 8px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                line-height: 1.7;
+                margin-bottom: 35px;
+                padding: 0 10px;
+            }
+
+            .btn-primary {
+                padding: 16px 40px;
+                font-size: 15px;
+                width: 90%;
+                max-width: 350px;
+            }
+
+            .sobre {
+                padding: 60px 20px;
+            }
+
+            .sobre-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .sobre-content h2 {
+                font-size: 36px;
+                text-align: center;
+            }
+
+            .sobre-content p {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+
+            .sobre-image {
+                height: 300px;
+                order: -1;
+            }
+
+            .horarios {
+                padding: 60px 20px;
+            }
+
+            .horarios h2 {
+                font-size: 36px;
+                margin-bottom: 40px;
+            }
+
+            .horarios-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .culto-card {
+                padding: 35px 25px;
+                min-height: 380px;
+            }
+
+            .culto-card .icon {
+                font-size: 48px;
+                margin-bottom: 15px;
+            }
+
+            .culto-card h3 {
+                font-size: 24px;
+            }
+
+            .culto-card p {
+                font-size: 16px;
+            }
+
+            .horario {
+                font-size: 40px;
+                margin: 20px 0;
+            }
+
+            .ministerios {
+                padding: 60px 20px;
+            }
+
+            .ministerios h2 {
+                font-size: 36px;
+                margin-bottom: 40px;
+            }
+
+            .slider-item {
+                min-width: 280px;
+                padding: 35px 25px;
+            }
+
+            .slider-item .icon {
+                font-size: 48px;
+            }
+
+            .slider-item h3 {
+                font-size: 22px;
+            }
+
+            .slider-item p {
+                font-size: 15px;
+            }
+
+            .ministerio-musical {
+                padding: 60px 20px;
+            }
+
+            .ministerio-musical-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .ministerio-musical-content h2 {
+                font-size: 32px;
+            }
+
+            .ministerio-musical-content h3 {
+                font-size: 20px;
+            }
+
+            .ministerio-musical-content p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .music-icon {
+                font-size: 48px;
+            }
+
+            .video-wrapper {
+                height: 250px;
+            }
+
+            .dizimos {
+                padding: 60px 20px;
+            }
+
+            .dizimos h2 {
+                font-size: 36px;
+                margin-bottom: 20px;
+            }
+
+            .dizimos > p {
+                font-size: 16px;
+                margin-bottom: 40px;
+                padding: 0 10px;
+            }
+
+            .dizimos-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .qr-code-container {
+                padding: 25px 20px;
+            }
+
+            .qr-code-container h3 {
+                font-size: 20px;
+            }
+
+            .qr-code-container img {
+                max-width: 220px;
+            }
+
+            .qr-code-container p {
+                font-size: 14px;
+            }
+
+            .pix-info-container {
+                padding: 30px 20px;
+            }
+
+            .pix-info-container h3 {
+                font-size: 24px;
+            }
+
+            .pix-key {
+                font-size: 15px;
+                padding: 18px 20px;
+                word-break: break-all;
+            }
+
+            .btn-copy {
+                padding: 14px 35px;
+                font-size: 15px;
+            }
+
+            .localizacao {
+                padding: 60px 20px;
+            }
+
+            .localizacao h2 {
+                font-size: 36px;
+                margin-bottom: 15px;
+            }
+
+            .localizacao > p {
+                font-size: 16px;
+                margin-bottom: 40px;
+                padding: 0 10px;
+            }
+
+            .location-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .map-wrapper {
+                order: -1;
+            }
+
+            .map-wrapper img {
+                height: 280px;
+            }
+
+            .location-info {
+                text-align: center;
+                padding: 30px 20px;
+            }
+
+            .location-info h3 {
+                font-size: 26px;
+            }
+
+            .location-detail {
+                text-align: left;
+                margin-bottom: 20px;
+            }
+
+            .location-detail .icon {
+                font-size: 24px;
+            }
+
+            .location-detail-text h4 {
+                font-size: 16px;
+            }
+
+            .location-detail-text p {
+                font-size: 14px;
+            }
+
+            .btn-directions {
+                padding: 16px 40px;
+                font-size: 16px;
+                width: 100%;
+                max-width: 350px;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+
+            .contact-info p {
+                font-size: 16px;
+            }
+
+            .copyright p {
+                font-size: 13px;
+            }
+
+            /* Mobile Player Adjustments (CSS no final da tag style) */
+            .music-player-container {
+                bottom: 15px;
+                right: 15px;
+            }
+            .music-player {
+                width: 55px;
+                height: 55px;
+            }
+            .music-player-icon {
+                font-size: 24px;
+            }
+            .volume-control {
+                padding: 10px 15px;
+                gap: 8px;
+            }
+            .volume-slider {
+                width: 60px;
+            }
+            .volume-value {
+                min-width: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="assets/xP6vtNhlptLpXk5yCjSlS.png" alt="Igreja Quadrangular Templo dos Milagres">
+        </div>
+        <button class="menu-toggle">☰</button>
+        <nav class="menu-principal">
+            <ul>
+                <li><a href="#horarios">Horários</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#ministerios">Ministérios</a></li>
+                <li><a href="#dizimos">Ofertas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="light-effect light-ray-1"></div>
+        <div class="light-effect light-ray-2"></div>
+        <div class="light-effect light-ray-3"></div>
+        <div class="hero-content">
+            <h1>BEM-VINDO À <span>Igreja do Evangelho Quadrangular</span><span style="margin-top: 10px;">TEMPLO DOS MILAGRES</span></h1>
+            <p>Onde vidas são transformadas pelo poder de Deus. Experimente milagres, cura e restauração através da fé em Jesus Cristo.</p>
+            <button class="btn-primary" onclick="document.getElementById('horarios').scrollIntoView({behavior: 'smooth'})">
+                Participe Conosco
+            </button>
+        </div>
+    </section>
+
+    <section id="horarios" class="horarios">
+        <div class="light-glow"></div>
+        <h2>Horários dos Cultos</h2>
+        <div class="horarios-container">
+            <div class="culto-card quarta">
+                <div class="icon">🔥</div>
+                <h3>Quarta-feira</h3>
+                <p>Culto da Vitória</p>
+                <span class="horario">20:00</span>
+                <a href="#" class="btn-assistir">Assistir ao Vivo</a>
+            </div>
+            <div class="culto-card sexta">
+                <div class="icon">🙏</div>
+                <h3>Sexta-feira</h3>
+                <p>Culto de Oração</p>
+                <span class="horario">20:00</span>
+                <a href="#" class="btn-assistir">Participe</a>
+            </div>
+            <div class="culto-card domingo">
+                <div class="icon">⛪</div>
+                <h3>Domingo</h3>
+                <p>Culto da Família</p>
+                <span class="horario">19:00</span>
+                <a href="#" class="btn-assistir">Assistir ao Vivo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <div class="light-beam"></div>
+        <div class="sobre-container">
+            <div class="sobre-content">
+                <h2>Uma Igreja Para Você</h2>
+                <p>Somos uma comunidade fundamentada na Palavra de Deus, comprometida com a adoração verdadeira e o ensino bíblico sólido. No Templo dos Milagres, você encontrará um lugar de fé genuína, comunhão sincera e transformação espiritual.</p>
+                <p>Nossa missão é alcançar corações, transformar vidas e ver milagres acontecerem através do poder do Espírito Santo. Venha fazer parte dessa família!</p>
+                <p><strong>Baseados nos 4 pilares da Igreja do Evangelho Quadrangular:</strong></p>
+                <p>✝️ Jesus Cristo Salva | ⛪ Jesus Cristo Batiza com o Espírito Santo | ❤️ Jesus Cristo Cura | 👑 Jesus Cristo Volta</p>
+            </div>
+            <div class="sobre-image"></div>
+        </div>
+    </section>
+
+    <section class="ministerio-musical">
+        <div class="ministerio-musical-container">
+            <div class="ministerio-musical-content">
+                <div class="music-icon">🎤</div>
+                <h2>Ministério Musical</h2>
+                <h3>Pastor Kelson</h3>
+                <p>Conheça o ministério de música do nosso Pastor Kelson, que através da adoração e louvor tem tocado corações e levado a mensagem do Evangelho com poder e unção.</p>
+                <p>Assista ao vídeo e seja abençoado com esta linda canção que expressa a nossa fé e devoção ao Senhor!</p>
+            </div>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/s21Z1wz_tbw" 
+                        title="Ministério Musical - Pastor Kelson" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="ministerios" class="ministerios">
+        <h2>Nossos Ministérios</h2>
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slider-item">
+                    <div class="icon">🎵</div>
+                    <h3>Louvor & Adoração</h3>
+                    <p>Experimente a presença de Deus através de uma adoração poderosa e contemporânea que toca o coração.</p>
+                </div>
+                <div class="slider-item">
+                    <div class="icon">👥</div>
+                    <h3>Jovens</h3>
+                    <p>Um ministério vibrante para jovens que desejam viver uma vida radical para Cristo e fazer a diferença.</p>
+                </div>
+                <div class="slider-item">
+                    <div class="icon">👨‍👩‍👧‍👦</div>
+                    <h3>Família</h3>
+                    <p>Fortalecendo famílias através da Palavra, comunhão e momentos especiais de crescimento juntos.</p>
+                </div>
+                <div class="slider-item">
+                    <div class="icon">📖</div>
+                    <h3>Escola Bíblica</h3>
+                    <p>Aprofunde-se na Palavra de Deus e cresça no conhecimento das Escrituras Sagradas.</p>
+                </div>
+                <div class="slider-item">
+                    <div class="icon">🤲</div>
+                    <h3>Intercessão</h3>
+                    <p>Um ministério dedicado à oração, buscando o mover de Deus através da intercessão poderosa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dizimos" class="dizimos">
+        <div class="light-spot"></div>
+        <h2>Dízimos e Ofertas</h2>
+        <p style="max-width: 800px; margin: 0 auto 50px; font-size: 18px;">Sua contribuição ajuda a expandir o Reino de Deus e transformar vidas. Participe dessa obra!</p>
+        
+        <div class="dizimos-grid">
+            <div class="qr-code-container">
+                <h3 style="color: #2d1b4e; margin-bottom: 20px; font-size: 24px; font-weight: 700;">Escaneie o QR Code</h3>
+                <img src="assets/NJlFz6nuXa7Z1vOEso3d_.png" alt="QR Code PIX">
+                <p>Abra o app do seu banco e escaneie</p>
+            </div>
+
+            <div class="pix-info-container">
+                <h3 style="color: #b794f6; margin-bottom: 25px; font-size: 28px; text-align: center; font-weight: 700;">Chave PIX</h3>
+                <p style="color: #e0e0e0; font-size: 16px; text-align: center; margin-bottom: 20px;">Ou copie a chave abaixo:</p>
+                <div class="pix-key" id="pix-key">Quadrangular2recanto@gmail.com</div>
+                <button class="btn-copy" onclick="copyPixKey()">📋 Copiar Chave PIX</button>
+                <p style="color: #b794f6; font-size: 15px; text-align: center; margin-top: 25px; line-height: 1.6; font-style: italic;">“Trazei todos os dízimos à casa do tesouro, para que haja mantimento na minha casa”<br><span style="font-size: 13px;">Malaquias 3:10</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="localizacao">
+        <div class="light-radial"></div>
+        <h2>Nos Visite</h2>
+        <p>Venha nos conhecer pessoalmente! Estamos de portas abertas para recebê-lo.</p>
+        
+        <div class="location-container">
+            <a href="https://maps.app.goo.gl/ZcDKQDndURt382HM8" target="_blank" class="map-wrapper">
+                <img src="assets/VmAFGexrIGBM02rA77E5U.jpeg" alt="Localização - Vista Satélite">
+                <div class="map-overlay">
+                    <div class="map-overlay-text">🗺️ Abrir no Google Maps</div>
+                </div>
+            </a>
+
+            <div class="location-info">
+                <h3>📍 Como Chegar</h3>
+                
+                <div class="location-detail">
+                    <div class="icon">🏠</div>
+                    <div class="location-detail-text">
+                        <h4>Endereço</h4>
+                        <p>Quadra 605 Conjunto 11 Lote 21<br>Recanto das Emas - DF</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <div class="icon">⏰</div>
+                    <div class="location-detail-text">
+                        <h4>Horários dos Cultos</h4>
+                        <p>Quarta-feira: 20h<br>Sexta-feira: 20h<br>Domingo: 19h</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <div class="icon">🚗</div>
+                    <div class="location-detail-text">
+                        <h4>Acesso</h4>
+                        <p>Fácil acesso por transporte público e estacionamento disponível nas proximidades.</p>
+                    </div>
+                </div>
+
+                <a href="https://maps.app.goo.gl/ZcDKQDndURt382HM8" target="_blank" class="btn-directions">🧭 Traçar Rota</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+    	    <div class="social-links">
+        <a href="https://www.instagram.com/ieqtemplodosmilagress/" target="_blank" class="instagram-link" title="Instagram da Igreja">
+            📸
+        </a>
+    </div>
+    
+    <a href="https://www.instagram.com/ieqtemplodosmilagress/" target="_blank" class="btn-assistir" 
+       style="margin-bottom: 30px; margin-top: 10px; display: inline-block;">
+        Saiba Mais no Instagram
+    </a>
+        <div class="contact-info">
+            <p style="font-size: 18px;">📍 Quadra 605 Conjunto 11 Lote 21</p>
+        </div>
+        <div class="copyright">
+            <p>© 2024 Igreja Quadrangular Templo dos Milagres. Todos os direitos reservados.</p>
+            <p>Desenvolvido com ❤️ para a glória de Deus</p>
+        </div>
+    </footer>
+
+    <div class="music-player-container">
+        <div class="volume-control" id="volumeControl">
+            <div class="volume-icon" id="volumeIcon">🔊</div>
+            <input type="range" min="0" max="100" value="40" class="volume-slider" id="volumeSlider">
+            <div class="volume-value" id="volumeValue">40%</div>
+        </div>
+        <div class="music-player" id="musicPlayer">
+            <div class="music-player-icon">🎵</div>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" preload="auto">
+        <source src="https://stm3.srvif.com:7148/stream" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <script>
+        // Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            const menu = document.querySelector('.menu-principal');
+            menu.classList.toggle('ativo');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('.menu-principal a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                document.querySelector('.menu-principal').classList.remove('ativo');
+            });
+        });
+
+        // Copy PIX Key
+        function copyPixKey() {
+            const pixKey = document.getElementById('pix-key').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = pixKey;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            alert('Chave PIX copiada com sucesso! 🙏');
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.culto-card, .slider-item, .sobre-content').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- JAVASCRIPT PARA O PLAYER DE RÁDIO ---
+        const musicPlayer = document.getElementById('musicPlayer');
+        const bgMusic = document.getElementById('backgroundMusic');
+        const volumeControl = document.getElementById('volumeControl');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeValue = document.getElementById('volumeValue');
+        const volumeIcon = document.getElementById('volumeIcon');
+        let isPlaying = false;
+        let firstInteraction = false;
+        let isMuted = false;
+        let previousVolume = 0.4;
+
+        // Definir volume inicial
+        bgMusic.volume = previousVolume;
+
+
+        // Mostrar/esconder controle de volume
+        let volumeTimeout;
+        musicPlayer.addEventListener('mouseenter', () => {
+            clearTimeout(volumeTimeout);
+            volumeControl.classList.add('show');
+        });
+
+        musicPlayer.addEventListener('mouseleave', () => {
+            volumeTimeout = setTimeout(() => {
+                volumeControl.classList.remove('show');
+            }, 1000);
+        });
+
+        volumeControl.addEventListener('mouseenter', () => {
+            clearTimeout(volumeTimeout);
+        });
+
+        volumeControl.addEventListener('mouseleave', () => {
+            volumeTimeout = setTimeout(() => {
+                volumeControl.classList.remove('show');
+            }, 1000);
+        });
+
+        // Controle de volume
+        volumeSlider.addEventListener('input', (e) => {
+            const volume = e.target.value / 100;
+            bgMusic.volume = volume;
+            volumeValue.textContent = e.target.value + '%';
+            updateVolumeIcon(volume);
+            
+            if (volume > 0 && isMuted) {
+                isMuted = false;
+            }
+             if (volume > 0) {
+                 previousVolume = volume;
+             }
+        });
+
+        // Ícone de volume mudo
+        volumeIcon.addEventListener('click', () => {
+            if (isMuted) {
+                // Restaurar volume
+                bgMusic.volume = previousVolume;
+                volumeSlider.value = previousVolume * 100;
+                volumeValue.textContent = Math.round(previousVolume * 100) + '%';
+                isMuted = false;
+                updateVolumeIcon(previousVolume);
+            } else {
+                // Mutar
+                previousVolume = bgMusic.volume > 0 ? bgMusic.volume : 0.4;
+                bgMusic.volume = 0;
+                volumeSlider.value = 0;
+                volumeValue.textContent = '0%';
+                isMuted = true;
+                volumeIcon.textContent = '🔇';
+            }
+        });
+
+        function updateVolumeIcon(volume) {
+            if (volume === 0) {
+                volumeIcon.textContent = '🔇';
+            } else if (volume < 0.5) {
+                volumeIcon.textContent = '🔉';
+            } else {
+                volumeIcon.textContent = '🔊';
+            }
+        }
+
+        // Iniciar música na primeira interação
+        function initMusic() {
+            if (!firstInteraction) {
+                bgMusic.play().then(() => {
+                    musicPlayer.classList.add('playing');
+                    isPlaying = true;
+                    console.log('Música iniciada automaticamente');
+                }).catch(err => {
+                    console.log("Navegador bloqueou autoplay - clique no botão para iniciar:", err);
+                });
+                firstInteraction = true;
+                document.removeEventListener('click', initMusic);
+                document.removeEventListener('scroll', initMusic);
+            }
+        }
+
+        // Detectar primeira interação
+        document.addEventListener('click', initMusic, { once: true });
+        document.addEventListener('scroll', initMusic, { once: true });
+
+        // Botão Play/Pause
+        musicPlayer.addEventListener('click', function(e) {
+            e.stopPropagation();
+            
+            if (isPlaying) {
+                bgMusic.pause();
+                musicPlayer.classList.remove('playing');
+                isPlaying = false;
+                console.log('Música pausada');
+            } else {
+                bgMusic.play().then(() => {
+                    musicPlayer.classList.add('playing');
+                    isPlaying = true;
+                    console.log('Música tocando');
+                    firstInteraction = true;
+                }).catch(err => {
+                    console.error('Erro ao reproduzir:', err);
+                    alert('⚠️ Erro ao conectar à Rádio Quadrangular FM!\n\nVerifique sua conexão com a internet ou se o link do streaming está ativo e em HTTPS.');
+                });
+            }
+        });
+
+        // Detecção de Erro
+        bgMusic.addEventListener('error', function(e) {
+            console.error('Erro ao carregar música:', e);
+        });
+
+        // Feedback de Carregamento
+        bgMusic.addEventListener('canplaythrough', function() {
+            console.log('✓ Música carregada e pronta para tocar!');
+        });
+    </script>
+</body>
+</html>
